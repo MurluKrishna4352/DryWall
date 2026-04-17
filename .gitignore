@@ -3,11 +3,8 @@ __pycache__/
 *.pyc
 
 # Local Data and Model Outputs #
-datasets/
 predictions/
 runs/
-data/processed/
-data/sanity_check/
 
 # Secrets
 .env
