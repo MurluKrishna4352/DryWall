@@ -1,0 +1,14 @@
+# Python caches
+__pycache__/
+*.pyc
+
+# Local Data and Model Outputs #
+datasets/
+predictions/
+runs/
+
+# Secrets
+.env
+
+# Optional local zip files
+*.zip
