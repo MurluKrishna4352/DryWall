@@ -1,9 +1,10 @@
 """
-Visualisation: triptych figures for the final report.
+Visualisation: triptych figures and training curves for the final report.
 
 For each concept, selects the N best and N worst predictions by IoU and
 generates a three-panel figure (original | GT overlay | prediction overlay).
-Also produces a single summary grid combining examples from both concepts.
+Also produces a single summary grid combining examples from both concepts,
+and a multi-seed training curve plot (train/val loss + val Dice vs epoch).
 
 Output directory: report/figures/
 
@@ -12,8 +13,15 @@ Usage:
         --checkpoint runs/checkpoints/best \
         --config configs/config.yaml \
         --num_examples 4
+
+    # Training curves only (no model needed):
+    python src/viz.py \
+        --checkpoint runs/checkpoints/run_seed42 \
+        --config configs/config.yaml \
+        --plot_curves
 """
 import argparse
+import json
 import logging
 import sys
 from pathlib import Path
@@ -33,6 +41,63 @@ from src.prompt_bank import CANONICAL_PROMPTS
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 logger = logging.getLogger(__name__)
+
+_SEED_COLORS = {"42": "#1f77b4", "1337": "#ff7f0e", "2025": "#2ca02c"}
+
+
+# ---------------------------------------------------------------------------
+# Training curves
+# ---------------------------------------------------------------------------
+
+def plot_training_curves(checkpoints_dir: Path, figures_dir: Path) -> None:
+    """
+    Read training_log.json from each seed subdirectory and plot:
+      - top panel:    train loss + val loss vs epoch
+      - bottom panel: val Dice vs epoch
+
+    One line per seed, saved to figures_dir/training_curves.png.
+    """
+    seed_logs: dict[str, list[dict]] = {}
+    for run_dir in sorted(checkpoints_dir.iterdir()):
+        log_path = run_dir / "training_log.json"
+        if not log_path.exists():
+            continue
+        seed = run_dir.name.replace("run_seed", "")
+        with open(log_path) as f:
+            seed_logs[seed] = json.load(f)
+
+    if not seed_logs:
+        logger.warning("No training_log.json files found under %s", checkpoints_dir)
+        return
+
+    fig, (ax_loss, ax_dice) = plt.subplots(2, 1, figsize=(10, 8), sharex=True)
+
+    for seed, log in seed_logs.items():
+        epochs = [e["epoch"] for e in log]
+        color = _SEED_COLORS.get(seed, None)
+        ax_loss.plot(epochs, [e["train_loss"] for e in log],
+                     color=color, linestyle="--", alpha=0.7, label=f"seed {seed} train")
+        ax_loss.plot(epochs, [e["val_loss"] for e in log],
+                     color=color, linestyle="-", label=f"seed {seed} val")
+        ax_dice.plot(epochs, [e["val_dice"] for e in log],
+                     color=color, linestyle="-", label=f"seed {seed}")
+
+    ax_loss.set_ylabel("Loss (BCE + Dice)")
+    ax_loss.set_title("Training and Validation Loss")
+    ax_loss.legend(fontsize=8)
+    ax_loss.grid(alpha=0.3)
+
+    ax_dice.set_xlabel("Epoch")
+    ax_dice.set_ylabel("Val Dice")
+    ax_dice.set_title("Validation Dice Score")
+    ax_dice.legend(fontsize=8)
+    ax_dice.grid(alpha=0.3)
+
+    plt.tight_layout()
+    out_path = figures_dir / "training_curves.png"
+    fig.savefig(out_path, dpi=150, bbox_inches="tight")
+    plt.close(fig)
+    logger.info("Saved training curves: %s", out_path)
 
 
 # ---------------------------------------------------------------------------
@@ -203,10 +268,20 @@ def main() -> None:
     parser.add_argument("--num_examples", type=int, default=4,
                         help="Total examples per concept (half best, half worst)")
     parser.add_argument("--device", default=None)
+    parser.add_argument("--plot_curves", action="store_true",
+                        help="Plot training curves from all seed logs and exit")
     args = parser.parse_args()
 
     with open(args.config) as f:
         config = yaml.safe_load(f)
+
+    figures_dir = Path(config["paths"]["figures_dir"])
+    figures_dir.mkdir(parents=True, exist_ok=True)
+
+    if args.plot_curves:
+        checkpoints_dir = Path(args.checkpoint).parent
+        plot_training_curves(checkpoints_dir, figures_dir)
+        return
 
     device = torch.device(args.device or ("cuda" if torch.cuda.is_available() else "cpu"))
     logger.info("Device: %s", device)
@@ -216,8 +291,6 @@ def main() -> None:
     model, processor = load_model_and_processor(Path(args.checkpoint), config, device)
 
     data_root = Path(config["data"]["train_dir"])
-    figures_dir = Path(config["paths"]["figures_dir"])
-    figures_dir.mkdir(parents=True, exist_ok=True)
 
     n_per_quality = max(1, args.num_examples // 2)
 
