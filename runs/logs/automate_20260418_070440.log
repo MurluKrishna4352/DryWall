@@ -1,0 +1,79 @@
+2026-04-18 07:04:40,569  INFO  Pipeline started  seeds=[42, 1337, 2025]  skip_train=False
+2026-04-18 07:04:40,572  INFO  SEED 42  run_name=run_seed42
+2026-04-18 07:04:40,573  INFO  === TRAINING seed=42 ===
+2026-04-18 07:04:40,574  INFO  CMD: C:\Python314\python.exe src/train.py --config configs/config.yaml --seed 42 --run_name run_seed42
+2026-04-18 11:15:49,369  INFO  === TRAINING seed=42 DONE ===
+
+2026-04-18 11:15:49,371  INFO  === THRESHOLD TUNING seed=42 ===
+2026-04-18 11:15:49,372  INFO  CMD: C:\Python314\python.exe src/threshold_tune.py --checkpoint runs\checkpoints\run_seed42 --config configs/config.yaml
+2026-04-18 11:16:26,799  INFO  === THRESHOLD TUNING seed=42 DONE ===
+
+2026-04-18 11:16:26,803  INFO  Thresholds seed=42 — crack: 0.40  taping: 0.40
+2026-04-18 11:16:26,803  INFO  === EVALUATION seed=42 ===
+2026-04-18 11:16:26,804  INFO  CMD: C:\Python314\python.exe src/eval.py --checkpoint runs\checkpoints\run_seed42 --config configs/config.yaml --split test --threshold_crack 0.4 --threshold_taping 0.4
+2026-04-18 11:18:24,873  INFO  === EVALUATION seed=42 DONE ===
+
+2026-04-18 11:18:24,875  INFO  === PREDICTION EXPORT seed=42 ===
+2026-04-18 11:18:24,876  INFO  CMD: C:\Python314\python.exe src/predict.py --checkpoint runs\checkpoints\run_seed42 --config configs/config.yaml --split test --out_dir predictions/seed42 --threshold_crack 0.4 --threshold_taping 0.4
+2026-04-18 11:18:54,469  INFO  === PREDICTION EXPORT seed=42 DONE ===
+
+2026-04-18 11:18:54,469  INFO  === VISUALIZATION seed=42 ===
+2026-04-18 11:18:54,470  INFO  CMD: C:\Python314\python.exe src/viz.py --checkpoint runs\checkpoints\run_seed42 --config configs/config.yaml --split test --num_examples 4 --threshold_crack 0.4 --threshold_taping 0.4
+2026-04-18 11:19:20,449  INFO  === VISUALIZATION seed=42 DONE ===
+
+2026-04-18 11:19:20,449  INFO  Seed 42 complete. Checkpoint: runs\checkpoints\run_seed42
+2026-04-18 11:19:20,454  INFO  SEED 1337  run_name=run_seed1337
+2026-04-18 11:19:20,457  INFO  === TRAINING seed=1337 ===
+2026-04-18 11:19:20,457  INFO  CMD: C:\Python314\python.exe src/train.py --config configs/config.yaml --seed 1337 --run_name run_seed1337
+2026-04-18 14:34:57,597  INFO  === TRAINING seed=1337 DONE ===
+
+2026-04-18 14:34:57,597  INFO  === THRESHOLD TUNING seed=1337 ===
+2026-04-18 14:34:57,597  INFO  CMD: C:\Python314\python.exe src/threshold_tune.py --checkpoint runs\checkpoints\run_seed1337 --config configs/config.yaml
+2026-04-18 14:35:36,013  INFO  === THRESHOLD TUNING seed=1337 DONE ===
+
+2026-04-18 14:35:36,014  INFO  Thresholds seed=1337 — crack: 0.45  taping: 0.50
+2026-04-18 14:35:36,015  INFO  === EVALUATION seed=1337 ===
+2026-04-18 14:35:36,015  INFO  CMD: C:\Python314\python.exe src/eval.py --checkpoint runs\checkpoints\run_seed1337 --config configs/config.yaml --split test --threshold_crack 0.45 --threshold_taping 0.5
+2026-04-18 14:37:35,924  INFO  === EVALUATION seed=1337 DONE ===
+
+2026-04-18 14:37:35,926  INFO  === PREDICTION EXPORT seed=1337 ===
+2026-04-18 14:37:35,926  INFO  CMD: C:\Python314\python.exe src/predict.py --checkpoint runs\checkpoints\run_seed1337 --config configs/config.yaml --split test --out_dir predictions/seed1337 --threshold_crack 0.45 --threshold_taping 0.5
+2026-04-18 14:38:06,229  INFO  === PREDICTION EXPORT seed=1337 DONE ===
+
+2026-04-18 14:38:06,229  INFO  === VISUALIZATION seed=1337 ===
+2026-04-18 14:38:06,229  INFO  CMD: C:\Python314\python.exe src/viz.py --checkpoint runs\checkpoints\run_seed1337 --config configs/config.yaml --split test --num_examples 4 --threshold_crack 0.45 --threshold_taping 0.5
+2026-04-18 14:38:32,553  INFO  === VISUALIZATION seed=1337 DONE ===
+
+2026-04-18 14:38:32,554  INFO  Seed 1337 complete. Checkpoint: runs\checkpoints\run_seed1337
+2026-04-18 14:38:32,557  INFO  SEED 2025  run_name=run_seed2025
+2026-04-18 14:38:32,558  INFO  === TRAINING seed=2025 ===
+2026-04-18 14:38:32,558  INFO  CMD: C:\Python314\python.exe src/train.py --config configs/config.yaml --seed 2025 --run_name run_seed2025
+2026-04-18 19:04:58,960  INFO  === TRAINING seed=2025 DONE ===
+
+2026-04-18 19:04:58,960  INFO  === THRESHOLD TUNING seed=2025 ===
+2026-04-18 19:04:58,960  INFO  CMD: C:\Python314\python.exe src/threshold_tune.py --checkpoint runs\checkpoints\run_seed2025 --config configs/config.yaml
+2026-04-18 19:05:37,034  INFO  === THRESHOLD TUNING seed=2025 DONE ===
+
+2026-04-18 19:05:37,037  INFO  Thresholds seed=2025 — crack: 0.40  taping: 0.40
+2026-04-18 19:05:37,037  INFO  === EVALUATION seed=2025 ===
+2026-04-18 19:05:37,037  INFO  CMD: C:\Python314\python.exe src/eval.py --checkpoint runs\checkpoints\run_seed2025 --config configs/config.yaml --split test --threshold_crack 0.4 --threshold_taping 0.4
+2026-04-18 19:07:36,881  INFO  === EVALUATION seed=2025 DONE ===
+
+2026-04-18 19:07:36,882  INFO  === PREDICTION EXPORT seed=2025 ===
+2026-04-18 19:07:36,882  INFO  CMD: C:\Python314\python.exe src/predict.py --checkpoint runs\checkpoints\run_seed2025 --config configs/config.yaml --split test --out_dir predictions/seed2025 --threshold_crack 0.4 --threshold_taping 0.4
+2026-04-18 19:08:05,483  INFO  === PREDICTION EXPORT seed=2025 DONE ===
+
+2026-04-18 19:08:05,483  INFO  === VISUALIZATION seed=2025 ===
+2026-04-18 19:08:05,483  INFO  CMD: C:\Python314\python.exe src/viz.py --checkpoint runs\checkpoints\run_seed2025 --config configs/config.yaml --split test --num_examples 4 --threshold_crack 0.4 --threshold_taping 0.4
+2026-04-18 19:08:31,771  INFO  === VISUALIZATION seed=2025 DONE ===
+
+2026-04-18 19:08:31,771  INFO  Seed 2025 complete. Checkpoint: runs\checkpoints\run_seed2025
+2026-04-18 19:08:31,772  INFO  ============================================================
+2026-04-18 19:08:31,772  INFO  FINAL CROSS-SEED SUMMARY  (3 seeds)
+2026-04-18 19:08:31,773  INFO  ============================================================
+2026-04-18 19:08:31,776  INFO  crack     IoU: 0.521 ± 0.016  |  Dice: 0.666 ± 0.012
+2026-04-18 19:08:31,776  INFO  taping    IoU: 0.558 ± 0.006  |  Dice: 0.706 ± 0.005
+2026-04-18 19:08:31,776  INFO  OVERALL   IoU: 0.540 ± 0.022  |  Dice: 0.686 ± 0.022
+2026-04-18 19:08:31,778  INFO  Summary saved to runs\summary.json
+2026-04-18 19:08:31,779  INFO  Log saved to runs\logs\automate_20260418_070440.log
+2026-04-18 19:08:31,779  INFO  All done.

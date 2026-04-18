@@ -1,0 +1,4 @@
+2026-04-18 07:04:04,474  INFO  Pipeline started  seeds=[42, 1337, 2025]  skip_train=False
+2026-04-18 07:04:04,478  INFO  SEED 42  run_name=run_seed42
+2026-04-18 07:04:04,479  INFO  === TRAINING seed=42 ===
+2026-04-18 07:04:04,479  INFO  CMD: C:\Python314\python.exe src/train.py --config configs/config.yaml --seed 42 --run_name run_seed42

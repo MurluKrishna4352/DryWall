@@ -2,15 +2,15 @@
 __pycache__/
 *.pyc
 
-# Local Data and Model Outputs #
-predictions/
-runs/
+# Model weights — too large for GitHub (576 MB each, use HuggingFace Hub or Drive)
+runs/checkpoints/*/model.pt
+runs/checkpoints/*/training_state.pt
+
+# Raw downloaded datasets (re-download with data/download_data.py)
+datasets/
 
 # Secrets
 .env
 
 # Optional local zip files
 *.zip
-
-# Migration docs
-migration*

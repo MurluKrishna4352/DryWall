@@ -1,0 +1,10 @@
+{
+  "crack": {
+    "threshold": 0.4,
+    "f1": 0.6973
+  },
+  "taping": {
+    "threshold": 0.4,
+    "f1": 0.7522
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "42": {
+    "crack": {
+      "mean_iou": 0.5418,
+      "mean_dice": 0.6828
+    },
+    "taping": {
+      "mean_iou": 0.5609,
+      "mean_dice": 0.7078
+    }
+  },
+  "1337": {
+    "crack": {
+      "mean_iou": 0.5036,
+      "mean_dice": 0.6532
+    },
+    "taping": {
+      "mean_iou": 0.55,
+      "mean_dice": 0.6989
+    }
+  },
+  "2025": {
+    "crack": {
+      "mean_iou": 0.5186,
+      "mean_dice": 0.662
+    },
+    "taping": {
+      "mean_iou": 0.5644,
+      "mean_dice": 0.7108
+    }
+  }
+}

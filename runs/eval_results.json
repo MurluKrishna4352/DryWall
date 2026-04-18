@@ -1,0 +1,137 @@
+{
+  "split": "test",
+  "thresholds": {
+    "crack": 0.4,
+    "taping": 0.4
+  },
+  "concepts": {
+    "crack": {
+      "mean_iou": 0.5186,
+      "mean_dice": 0.662,
+      "n_images": 4,
+      "per_prompt": {
+        "segment crack": {
+          "mean_iou": 0.5186,
+          "mean_dice": 0.662
+        },
+        "segment wall crack": {
+          "mean_iou": 0.5205,
+          "mean_dice": 0.6626
+        },
+        "segment the crack": {
+          "mean_iou": 0.5207,
+          "mean_dice": 0.6656
+        },
+        "crack": {
+          "mean_iou": 0.5391,
+          "mean_dice": 0.682
+        },
+        "wall crack": {
+          "mean_iou": 0.531,
+          "mean_dice": 0.6746
+        },
+        "cracks on surface": {
+          "mean_iou": 0.5247,
+          "mean_dice": 0.6661
+        },
+        "fracture in drywall": {
+          "mean_iou": 0.5348,
+          "mean_dice": 0.6762
+        },
+        "hairline crack": {
+          "mean_iou": 0.5345,
+          "mean_dice": 0.6761
+        }
+      },
+      "pairwise_stability": 0.9306,
+      "scene_robustness": {
+        "by_brightness": {
+          "low": 0.565,
+          "mid": 0.5979,
+          "high": 0.5293,
+          "n": {
+            "low": 34,
+            "mid": 34,
+            "high": 33
+          }
+        },
+        "by_coverage": {
+          "low": 0.4926,
+          "mid": 0.5878,
+          "high": 0.6143,
+          "n": {
+            "low": 34,
+            "mid": 34,
+            "high": 33
+          }
+        }
+      }
+    },
+    "taping": {
+      "mean_iou": 0.5644,
+      "mean_dice": 0.7108,
+      "n_images": 101,
+      "per_prompt": {
+        "segment taping area": {
+          "mean_iou": 0.5644,
+          "mean_dice": 0.7108
+        },
+        "segment joint": {
+          "mean_iou": 0.5637,
+          "mean_dice": 0.7099
+        },
+        "segment tape": {
+          "mean_iou": 0.5586,
+          "mean_dice": 0.7059
+        },
+        "segment drywall seam": {
+          "mean_iou": 0.5618,
+          "mean_dice": 0.7083
+        },
+        "drywall joint": {
+          "mean_iou": 0.5626,
+          "mean_dice": 0.7088
+        },
+        "taping area": {
+          "mean_iou": 0.5626,
+          "mean_dice": 0.709
+        },
+        "seam between drywall sheets": {
+          "mean_iou": 0.5576,
+          "mean_dice": 0.7048
+        },
+        "joint compound area": {
+          "mean_iou": 0.5671,
+          "mean_dice": 0.7134
+        }
+      },
+      "pairwise_stability": 0.9172,
+      "scene_robustness": {
+        "by_brightness": {
+          "low": 0.565,
+          "mid": 0.5979,
+          "high": 0.5293,
+          "n": {
+            "low": 34,
+            "mid": 34,
+            "high": 33
+          }
+        },
+        "by_coverage": {
+          "low": 0.4926,
+          "mid": 0.5878,
+          "high": 0.6143,
+          "n": {
+            "low": 34,
+            "mid": 34,
+            "high": 33
+          }
+        }
+      }
+    }
+  },
+  "cross_concept_fp_rate": {
+    "crack": 0.1801,
+    "taping": 0.0332
+  }
+}

@@ -1,0 +1,71 @@
+# configs/config.yaml
+# Central configuration file for the drywall prompted-segmentation pipeline.
+# ALL hyperparameters and paths live here — no magic numbers in any script.
+# Every training/eval script loads this file at startup.
+
+# ---------------------------------------------------------------------------
+# Model
+# ---------------------------------------------------------------------------
+model:
+  name: "CIDAS/clipseg-rd64-refined"
+  image_size: 352  # CLIPSeg's native resolution
+
+# ---------------------------------------------------------------------------
+# Training
+# ---------------------------------------------------------------------------
+training:
+  epochs: 40
+  batch_size_local: 2        # For RTX 3050 Ti (4 GB VRAM)
+  batch_size_colab: 16       # For Colab T4 (16 GB VRAM)
+  gradient_accumulation_steps: 8  # Effective batch = batch_size × this
+  learning_rate_decoder: 1.0e-4   # Higher LR for the new segmentation decoder
+  learning_rate_encoder: 1.0e-5   # Lower LR to fine-tune the frozen CLIP backbone
+  weight_decay: 0.01
+  warmup_fraction: 0.05      # 5% of total steps used for LR warm-up
+  early_stopping_patience: 7 # Stop if val loss doesn't improve for 7 epochs
+  mixed_precision: true      # Use fp16 to save VRAM
+
+# ---------------------------------------------------------------------------
+# Loss
+# ---------------------------------------------------------------------------
+loss:
+  bce_weight: 0.5   # Weight for Binary Cross-Entropy term
+  dice_weight: 0.5  # Weight for Dice loss term
+
+# ---------------------------------------------------------------------------
+# Data
+# ---------------------------------------------------------------------------
+data:
+  train_dir: "data/processed"  # Root of processed dataset (set by prepare_data.py)
+  num_workers: 2               # DataLoader worker processes
+  pin_memory: true             # Speed up GPU transfers
+
+# ---------------------------------------------------------------------------
+# Augmentation
+# ---------------------------------------------------------------------------
+augmentation:
+  horizontal_flip_prob: 0.5  # Probability of horizontal flip
+  rotation_limit: 10         # Max rotation in degrees (±10°)
+  brightness_limit: 0.2      # ±20% brightness jitter
+  contrast_limit: 0.2        # ±20% contrast jitter
+
+# ---------------------------------------------------------------------------
+# Evaluation
+# ---------------------------------------------------------------------------
+evaluation:
+  default_threshold: 0.5                  # Sigmoid threshold for binary mask
+  threshold_search_range: [0.1, 0.9]     # Range for optimal threshold search
+  threshold_search_steps: 17             # Number of thresholds to try in range
+
+# ---------------------------------------------------------------------------
+# Seeds for reproducibility
+# ---------------------------------------------------------------------------
+seeds: [42, 1337, 2025]
+
+# ---------------------------------------------------------------------------
+# Paths
+# ---------------------------------------------------------------------------
+paths:
+  checkpoint_dir: "runs/checkpoints"
+  predictions_dir: "predictions"
+  figures_dir: "report/figures"
